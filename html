@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portofolio Saya</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: #f4f6f9;
+      color: #333;
+      padding: 40px 20px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      color: #2c3e50;
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 25px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .project-card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      padding: 20px;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+    }
+
+    .project-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+      color: #2980b9;
+    }
+
+    .project-card p {
+      color: #666;
+      font-size: 0.95rem;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: white;
+      width: 90%;
+      max-width: 600px;
+      border-radius: 12px;
+      padding: 30px;
+      position: relative;
+      animation: fadeIn 0.4s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #999;
+    }
+
+    .close-btn:hover {
+      color: #333;
+    }
+
+    .modal h2 {
+      margin-bottom: 15px;
+      color: #2c3e50;
+    }
+
+    .modal p {
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+
+    .modal a {
+      color: #2980b9;
+      text-decoration: none;
+    }
+
+    .modal a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Portofolio Saya</h1>
+    <p>Klik pada proyek untuk melihat detailnya</p>
+  </header>
+
+  <div class="portfolio-grid" id="portfolio-container">
+    <!-- Proyek akan dimuat di sini via JavaScript -->
+  </div>
+
+  <!-- Modal -->
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <span class="close-btn" id="close-modal">&times;</span>
+      <h2 id="modal-title">Judul Proyek</h2>
+      <p id="modal-desc">Deskripsi proyek akan muncul di sini.</p>
+      <p><strong>Teknologi:</strong> <span id="modal-tech"></span></p>
+      <p><a href="#" id="modal-link" target="_blank">Lihat Demo</a></p>
+    </div>
+  </div>
+
+  <script>
+    // Data proyek
+    const projects = [
+      {
+        title: "Website Toko Online",
+        desc: "Website e-commerce sederhana untuk menjual produk fashion secara online.",
+        tech: "HTML, CSS, JavaScript, Firebase",
+        link: "https://example.com"
+      },
+      {
+        title: "Aplikasi To-Do List",
+        desc: "Aplikasi manajemen tugas harian dengan fitur penyimpanan lokal.",
+        tech: "React, LocalStorage",
+        link: "https://example.com"
+      },
+      {
+        title: "Game Snake Klasik",
+        desc: "Replika game Snake menggunakan canvas HTML5.",
+        tech: "HTML5 Canvas, JavaScript",
+        link: "https://example.com"
+      },
+      {
+        title: "Dashboard Analitik",
+        desc: "Dashboard visualisasi data penjualan menggunakan Chart.js.",
+        tech: "HTML, CSS, Chart.js, JSON",
+        link: "https://example.com"
+      }
+    ];
+
+    // Render proyek ke DOM
+    const container = document.getElementById('portfolio-container');
+    projects.forEach(project => {
+      const card = document.createElement('div');
+      card.className = 'project-card';
+      card.innerHTML = `
+        <h3>${project.title}</h3>
+        <p>${project.desc.substring(0, 80)}...</p>
+      `;
+      
